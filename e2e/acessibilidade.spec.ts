@@ -4,6 +4,9 @@ import { expect, test } from './fixtures';
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 async function audit(page: import('@playwright/test').Page) {
+  // Audita o estado estável: durante a View Transition os elementos ficam
+  // semitransparentes por ~260 ms, o que geraria falsos positivos de contraste.
+  await page.waitForFunction(() => document.getAnimations().length === 0);
   const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
   const summary = results.violations.map((v) => `${v.id} (${v.impact}): ${v.nodes.length} nó(s)`);
   expect(summary, summary.join('\n')).toEqual([]);
