@@ -59,8 +59,6 @@ O Cabe no Tempo faz essa conta por ela, para todos os restaurantes, e recalcula 
 
 ![Desktop](docs/screenshots/05-desktop.png)
 
-> As capturas foram geradas em um ambiente sem acesso ao Unsplash. Por isso aparece o **fallback visual** (ícone de prato sobre gradiente) no lugar das fotos. Na demonstração publicada, as fotos carregam normalmente pelo navegador.
-
 ## Regras de negócio
 
 | Conceito | Definição |
@@ -90,6 +88,7 @@ src/
 │   └── schedule.ts    # validação, janela, margem, classificação e ordenação
 ├── data/
 │   └── restaurants.ts # dados SIMULADOS (estimativas desenhadas para exercitar os limites)
+public/images/         # fotos gratuitas do Pexels (640×400), baixadas pelo workflow fotos.yml
 ├── components/        # UI: formulário, card, status, logo
 ├── App.tsx            # composição + estado; recálculo derivado com useMemo
 └── main.tsx
@@ -99,7 +98,7 @@ scripts/ci-summary.mjs # resumo dos relatórios no GitHub Actions
 ```
 
 - **Stack:** React 19, TypeScript (strict), Vite, Tailwind CSS v4, Vitest, Testing Library, Playwright, axe-core e GitHub Actions.
-- **Sem backend, banco de dados ou chave de API.** Todo o cálculo acontece no navegador. Nenhum dado pessoal é coletado ou enviado. Um teste E2E verifica que as únicas requisições externas são as das fotos.
+- **Sem backend, banco de dados ou chave de API.** Todo o cálculo acontece no navegador. Nenhum dado pessoal é coletado ou enviado. As fotos ficam no próprio projeto, e um teste E2E verifica que a página não faz nenhuma requisição a terceiros.
 - **Estado derivado:** só as entradas do formulário ficam em estado. A avaliação é recalculada a cada alteração, então não há botão “calcular”.
 - **Microinterações:** a lista é reordenada com animação pela View Transitions API (quando o navegador suporta), o detalhamento abre com uma transição suave e os cards reagem ao hover. Tudo respeita `prefers-reduced-motion`.
 - **Identidade própria:** a logo do relógio-prato, a paleta vermelho-pimenta e a tipografia não copiam a interface nem os materiais de nenhuma marca.
@@ -116,7 +115,7 @@ A estratégia é **baseada em risco**. O maior risco do produto é o usuário co
 | Usuário não entender o porquê | Médio | “Como calculamos” testado na integração e no E2E |
 | Barreiras de acessibilidade | Médio | axe-core (WCAG 2.2 AA) em 3 estados, navegação por teclado, `aria-invalid`/`aria-describedby` e live region |
 | Quebra de layout no celular | Médio | 4 viewports sem rolagem horizontal, alvos de toque ≥ 44×44 px e emulação Pixel 7 |
-| Dependência de rede para fotos | Baixo | Fotos interceptadas nos testes e fallback visual testado com a rede bloqueada |
+| Foto que não carrega | Baixo | Fotos servidas localmente, teste que confirma o carregamento das 8 e fallback visual testado com as fotos bloqueadas |
 
 **Camadas:**
 
@@ -158,7 +157,7 @@ Em ambientes sem acesso ao CDN do Playwright, dá para apontar para um Chrome in
 - **Mesmo dia:** compromissos depois da meia-noite não são suportados. O app pede um compromisso posterior ao pedido, no mesmo dia.
 - **Estimativa ≠ garantia:** mesmo o limite superior pode ser ultrapassado no mundo real (chuva, pico de demanda). Por isso a categoria “Atenção” existe e o aviso fica sempre visível.
 - **Fuso e formato:** o botão “Usar o horário atual” usa o relógio local do dispositivo. A exibição do campo `time` (24 h ou AM/PM) depende do idioma do navegador.
-- **Fotos externas:** as fotos vêm do Unsplash e dependem de rede. Quando falham, o app exibe um fallback.
+- **Fotos ilustrativas:** as fotos (Pexels) mostram tipos de prato, não os restaurantes, que são fictícios. Se uma foto falhar, o app exibe um fallback.
 - **Navegadores nos testes:** o E2E roda só em Chromium (desktop e mobile emulado). Firefox e WebKit não fazem parte dos gates.
 - **Sem validação com usuários:** o conceito ainda não foi testado com pessoas reais (veja abaixo).
 
@@ -180,4 +179,4 @@ Os materiais ficam em [`docs/divulgacao/`](docs/divulgacao/): o post para Linked
 
 ## Créditos e licença
 
-Criado por **Jonas Davila**, Senior Quality Engineer. Código sob licença [MIT](LICENSE). Fotos do [Unsplash](https://unsplash.com/license).
+Criado por **Jonas Davila**, Senior Quality Engineer. Código sob licença [MIT](LICENSE). Fotos do [Pexels](https://www.pexels.com/license/); créditos em [`docs/CREDITOS-FOTOS.md`](docs/CREDITOS-FOTOS.md).
