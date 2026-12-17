@@ -101,7 +101,7 @@ scripts/ci-summary.mjs # resumo dos relatórios no GitHub Actions
 - **Sem backend, banco de dados ou chave de API.** Todo o cálculo acontece no navegador. Nenhum dado pessoal é coletado ou enviado. As fotos ficam no próprio projeto, e um teste E2E verifica que a página não faz nenhuma requisição a terceiros.
 - **Estado derivado:** só as entradas do formulário ficam em estado. A avaliação é recalculada a cada alteração, então não há botão “calcular”.
 - **Microinterações:** a lista é reordenada com animação pela View Transitions API (quando o navegador suporta), o detalhamento abre com uma transição suave e os cards reagem ao hover. Tudo respeita `prefers-reduced-motion`.
-- **Identidade própria:** a logo do relógio-prato, a paleta vermelho-pimenta e a tipografia não copiam a interface nem os materiais de nenhuma marca.
+- **Identidade própria:** a logo do relógio-prato, a paleta vermelho-pimenta e a tipografia [Outfit](https://github.com/Outfitio/Outfit-Fonts) (SIL Open Font License, servida localmente) não copiam a interface nem os materiais de nenhuma marca.
 
 ## Estratégia de testes
 
