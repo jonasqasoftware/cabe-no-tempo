@@ -1,0 +1,46 @@
+name: Baixar fotos (Pexels)
+
+# Workflow manual: baixa as fotos gratuitas do Pexels (https://www.pexels.com/license/)
+# em tamanho reduzido e publica no branch `fotos-pexels` para revisão humana.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Baixar e validar as fotos
+        run: |
+          set -euo pipefail
+          mkdir -p public/images
+          # nome-do-arquivo:id-do-pexels
+          for item in \
+            prato-da-vo-cida:34284708 \
+            poke-guaiba:15913452 \
+            forno-da-cidade-baixa:30478775 \
+            kaze-sushi:2098143 \
+            taqueria-sol:7904958 \
+            massa-e-manjericao:4518946 \
+            brasa-burger:1893557 \
+            curry-de-bairro:9218754; do
+            name="${item%%:*}"; id="${item##*:}"
+            url="https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=640&h=400&fit=crop"
+            curl -fsSL --retry 3 -o "public/images/${name}.jpg" "$url"
+            file "public/images/${name}.jpg" | grep -q JPEG || { echo "::error::${name} não é JPEG"; exit 1; }
+            echo "✓ ${name} (${id}) — $(stat -c%s public/images/${name}.jpg) bytes"
+          done
+
+      - name: Publicar no branch fotos-pexels
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git checkout -b fotos-pexels
+          git add public/images/*.jpg
+          git commit -m "chore(fotos): adiciona fotos gratuitas do Pexels para revisão"
+          git push --force origin fotos-pexels
