@@ -159,7 +159,7 @@ export default function App({ restaurants, initialValues = DEFAULT_VALUES, clock
           </p>
           <p>
             Cabe no Tempo é um conceito independente e não oficial, criado por Jonas Davila. Não tem
-            vínculo com o iFood nem com qualquer plataforma de delivery. Fotos: Unsplash.
+            vínculo com o iFood nem com qualquer plataforma de delivery. Fotos: Pexels.
           </p>
         </footer>
       </main>

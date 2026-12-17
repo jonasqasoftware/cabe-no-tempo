@@ -8,10 +8,10 @@ import type { Restaurant } from '../domain/schedule';
  * (pedido 12:00, compromisso 13:00, 20 min de refeição → receber até 12:40)
  * exercite os valores-limite das regras: margens 20, 15, 10, 9, 5, 0, −1 e −10.
  *
- * Fotos: Unsplash (https://unsplash.com/license), carregadas pelo navegador.
+ * Fotos: Pexels (https://www.pexels.com/license/), servidas localmente a partir de
+ * public/images. Créditos em docs/CREDITOS-FOTOS.md.
  */
-const unsplash = (id: string) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=640&h=400&q=70`;
+const photo = (file: string) => `${import.meta.env.BASE_URL}images/${file}.jpg`;
 
 export const restaurants: Restaurant[] = [
   {
@@ -20,8 +20,8 @@ export const restaurants: Restaurant[] = [
     cuisine: 'Brasileira · prato feito',
     etaMin: 15,
     etaMax: 20,
-    imageUrl: unsplash('photo-1555939594-58d7cb561ad1'),
-    imageAlt: 'Espetinhos grelhados servidos em um prato',
+    imageUrl: photo('prato-da-vo-cida'),
+    imageAlt: 'Prato com arroz, feijão e frango frito',
   },
   {
     id: 'poke-guaiba',
@@ -29,8 +29,8 @@ export const restaurants: Restaurant[] = [
     cuisine: 'Havaiana · bowls',
     etaMin: 20,
     etaMax: 25,
-    imageUrl: unsplash('photo-1546069901-ba9599a7e63c'),
-    imageAlt: 'Bowl colorido com legumes, grãos e folhas',
+    imageUrl: photo('poke-guaiba'),
+    imageAlt: 'Bowl com salmão fatiado, milho, tomate e cenoura',
   },
   {
     id: 'forno-da-cidade-baixa',
@@ -38,8 +38,8 @@ export const restaurants: Restaurant[] = [
     cuisine: 'Pizza · forno a lenha',
     etaMin: 25,
     etaMax: 30,
-    imageUrl: unsplash('photo-1565299624946-b28f40a0ae38'),
-    imageAlt: 'Pizza com queijo derretido e manjericão',
+    imageUrl: photo('forno-da-cidade-baixa'),
+    imageAlt: 'Pizza com queijo, tomate-cereja e manjericão',
   },
   {
     id: 'kaze-sushi',
@@ -47,8 +47,8 @@ export const restaurants: Restaurant[] = [
     cuisine: 'Japonesa · combinados',
     etaMin: 25,
     etaMax: 31,
-    imageUrl: unsplash('photo-1579871494447-9811cf80d66c'),
-    imageAlt: 'Peças de sushi variadas sobre uma bandeja',
+    imageUrl: photo('kaze-sushi'),
+    imageAlt: 'Peças de sushi de salmão sobre uma travessa',
   },
   {
     id: 'taqueria-sol',
@@ -56,8 +56,8 @@ export const restaurants: Restaurant[] = [
     cuisine: 'Mexicana · tacos',
     etaMin: 30,
     etaMax: 35,
-    imageUrl: unsplash('photo-1565299585323-38d6b0865b47'),
-    imageAlt: 'Tacos recheados com carne e vegetais',
+    imageUrl: photo('taqueria-sol'),
+    imageAlt: 'Tacos de carne com coentro e cebola',
   },
   {
     id: 'massa-e-manjericao',
@@ -65,8 +65,8 @@ export const restaurants: Restaurant[] = [
     cuisine: 'Italiana · massas',
     etaMin: 35,
     etaMax: 40,
-    imageUrl: unsplash('photo-1621996346565-e3dbc646d9a9'),
-    imageAlt: 'Prato de massa com molho de tomate',
+    imageUrl: photo('massa-e-manjericao'),
+    imageAlt: 'Espaguete com molho de tomate',
   },
   {
     id: 'brasa-burger',
@@ -74,8 +74,8 @@ export const restaurants: Restaurant[] = [
     cuisine: 'Hambúrguer artesanal',
     etaMin: 35,
     etaMax: 41,
-    imageUrl: unsplash('photo-1568901346375-23c9450c58cd'),
-    imageAlt: 'Hambúrguer com queijo, alface e tomate',
+    imageUrl: photo('brasa-burger'),
+    imageAlt: 'Hambúrguer com queijo, folhas e pão tostado',
   },
   {
     id: 'curry-de-bairro',
@@ -83,7 +83,7 @@ export const restaurants: Restaurant[] = [
     cuisine: 'Indiana · curries',
     etaMin: 40,
     etaMax: 50,
-    imageUrl: unsplash('photo-1565557623262-b51c2513a641'),
-    imageAlt: 'Tigela de curry com arroz ao lado',
+    imageUrl: photo('curry-de-bairro'),
+    imageAlt: 'Curry de frango com arroz branco',
   },
 ];
