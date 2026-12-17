@@ -175,7 +175,7 @@ Nada abaixo foi medido. São **hipóteses** para uma validação futura:
 
 ## Divulgação
 
-Os materiais ficam em [`docs/divulgacao/`](docs/divulgacao/): o post para LinkedIn, o roteiro do vídeo de 60 s e a imagem de apresentação.
+Os materiais ficam em [`docs/divulgacao/`](docs/divulgacao/): o post para LinkedIn, o roteiro do vídeo de 60 s, a imagem de apresentação e um [vídeo de uso (9:16, 46 s)](docs/divulgacao/video-demo-9x16.mp4). O vídeo é uma gravação real do app, automatizada com Playwright.
 
 ## Créditos e licença
 
