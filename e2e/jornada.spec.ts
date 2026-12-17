@@ -95,22 +95,33 @@ test.describe('Validação de horários inválidos', () => {
 });
 
 test.describe('Resiliência', () => {
-  test('mostra fallback quando as fotos externas falham', async ({ page }) => {
-    await page.unroute('https://images.unsplash.com/**');
-    await page.route('https://images.unsplash.com/**', (route) => route.abort());
+  test('mostra fallback quando as fotos falham', async ({ page }) => {
+    await page.route('**/images/*.jpg', (route) => route.abort());
     await page.goto('/');
     // As fotos usam loading="lazy": rolamos até o fim para que todas sejam requisitadas.
     await page.getByTestId('restaurant-card').last().scrollIntoViewIfNeeded();
     await expect(page.getByTestId('photo-fallback')).toHaveCount(8);
   });
 
-  test('não envia dados para terceiros além das fotos', async ({ page }) => {
+  test('carrega todas as fotos localmente', async ({ page }) => {
+    await page.goto('/');
+    await page.getByTestId('restaurant-card').last().scrollIntoViewIfNeeded();
+    const imgs = page.getByTestId('restaurant-card').locator('img');
+    await expect(imgs).toHaveCount(8);
+    for (const img of await imgs.all()) {
+      await expect(img).toHaveJSProperty('complete', true);
+      expect(await img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+    }
+    await expect(page.getByTestId('photo-fallback')).toHaveCount(0);
+  });
+
+  test('não faz nenhuma requisição a terceiros', async ({ page }) => {
     const hosts = new Set<string>();
     page.on('request', (req) => hosts.add(new URL(req.url()).host));
     await page.goto('/');
     await page.getByLabel('Próximo compromisso').fill('13:15');
     await expect(page.getByTestId('deadline')).toHaveText('12:55');
     const external = [...hosts].filter((h) => !h.startsWith('localhost'));
-    expect(external.every((h) => h === 'images.unsplash.com')).toBe(true);
+    expect(external).toEqual([]);
   });
 });
